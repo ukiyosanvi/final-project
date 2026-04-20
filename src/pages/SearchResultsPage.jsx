@@ -1,6 +1,6 @@
-import { Funnel, RefreshCcw } from 'lucide-react';
+import { Funnel } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { useParams, useSearchParams } from 'react-router-dom';
 import ErrorBanner from '../components/common/ErrorBanner';
 import LoadingBlock from '../components/common/LoadingBlock';
 import StatStrip from '../components/common/StatStrip';
@@ -41,6 +41,13 @@ export default function SearchResultsPage() {
       </div>
 
       <div className="page-shell py-6">
+      <div className="rounded-[22px] border border-slate-200 bg-white px-5 py-4 shadow-card">
+        <p className="text-xs font-bold uppercase tracking-[0.24em] text-slate-400">Search Summary</p>
+        <h1 className="mt-2 text-3xl font-extrabold text-ink">{config.title} results</h1>
+        <p className="mt-2 text-sm text-slate-500">
+          {searchSummary || 'Showing the best available options for your latest search.'}
+        </p>
+      </div>
 
       <div className="mt-6">
         <StatStrip
@@ -71,7 +78,6 @@ export default function SearchResultsPage() {
             </select>
           </div>
           <p className="mt-5 text-sm leading-7 text-slate-500">
-            The current results page is intentionally frontend-only, so filters can be expanded client-side or forwarded to the relevant API adapter later.
           </p>
         </aside>
 

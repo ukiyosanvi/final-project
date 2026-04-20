@@ -30,16 +30,16 @@ export const moduleOrder = [
 
 const baseFaqs = [
   {
-    q: 'Can I use this project without a backend?',
-    a: 'Yes. Every module is built for frontend-only delivery. Search actions hit public APIs where possible and fall back to realistic mock adapters where public coverage is limited.',
+    q: 'Can I complete bookings on this project without a backend?',
+    a: 'Yes. The flows are designed to behave like a real travel app using curated mock services, so search, selection, cart, and checkout remain usable while backend work is pending.',
   },
   {
-    q: 'How do the search flows behave when an API key is missing?',
-    a: 'The service layer automatically returns curated mock data and preserves the same loading, error, and result UI so you can keep developing without blocking on API access.',
+    q: 'What happens when a live API is unavailable?',
+    a: 'The service layer automatically falls back to mock responses that keep the same UI structure, so cards, filters, and checkout still work.',
   },
   {
-    q: 'Is the layout responsive like a production travel website?',
-    a: 'Yes. The floating search shell, offers grid, promotional cards, and result listings all adapt across mobile, tablet, and desktop breakpoints.',
+    q: 'Is the interface responsive across device sizes?',
+    a: 'Yes. The search shell, destination cards, content sections, and result layouts adapt across desktop, tablet, and mobile breakpoints.',
   },
 ];
 
@@ -48,13 +48,12 @@ export const moduleConfigs = {
     slug: 'flights',
     title: 'Flights',
     eyebrow: 'Book domestic and international flights',
-    accent: 'Fare deals, class selection, and production-style flight search.',
+    accent: 'Compare fares, explore destinations, and book with a polished flight flow.',
     icon: Plane,
-    heroImage:
-      'url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80")',
-    notice: 'One way, round trip, and multi-city style booking with live-ready API hooks.',
+    heroImage: 'url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=80")',
+    notice: 'One-way, round-trip, and multi-city booking with live-ready hooks and mock fallbacks.',
     promoTitle: 'Explore international routes and seasonal airfare deals',
-    promoCopy: 'Use the dynamic offer rail below to populate promotional flight cards from API-driven content.',
+    promoCopy: 'Promotional fare cards can be refreshed dynamically while the search and results UI remain stable.',
     searchFields: [
       { name: 'tripType', label: 'Trip Type', type: 'select', options: ['oneway', 'roundtrip', 'multicity'] },
       { name: 'from', label: 'From', type: 'location', placeholder: 'Delhi' },
@@ -73,23 +72,34 @@ export const moduleConfigs = {
       travellers: 1,
       cabinClass: 'economy',
     },
-    discoverTitle: 'Popular air corridors',
+    discoverTitle: 'Popular Flight Destinations',
     discoverType: 'flight',
     faqItems: [
-      ...baseFaqs,
       {
-        q: 'Which flight API is prepared in this project?',
-        a: 'The project is wired for Aviationstack-compatible responses. If no key is provided, mock flight results are returned through the same adapter shape.',
+        q: 'What is the standard baggage allowance for domestic flights?',
+        a: 'Most domestic airlines allow 15kg of check-in baggage and 7kg of cabin baggage per passenger in economy class. However, this may vary by airline and fare type.',
+      },
+      {
+        q: 'How can I complete web check-in?',
+        a: 'Web check-in can be completed directly on the airline\'s website using your PNR and last name, usually opening 48 hours before departure.',
+      },
+      {
+        q: 'Can I select my preferred seat while booking?',
+        a: 'Yes, you can select seats during the booking process or later during web check-in. Some premium seats may incur an additional charge.',
+      },
+      {
+        q: 'Are the flight fares refundable?',
+        a: 'Refund policies depend on the fare rules selected during booking. We recommend choosing flexible fares if your plans are uncertain.',
       },
     ],
     seoSections: [
       {
         title: 'Why book flights on BLISSTRIP?',
-        body: 'The UI mirrors a high-conversion travel booking flow with big route selectors, a strong blue CTA, promotional fare chips, and modular search results that are easy to extend.',
+        body: 'The flight experience is designed around fast comparison: bold route selectors, clear fare chips, destination inspiration, and result cards that feed directly into the cart and checkout flow.',
       },
       {
         title: 'What happens after search?',
-        body: 'Users land on a dedicated results route with loader states, price cards, and filters so the navigation feels like a production OTA instead of a demo page.',
+        body: 'Users land on a dedicated results route with sorting, price comparison, cart actions, and a complete payment path so the interaction feels like a real OTA product.',
       },
     ],
   },
@@ -97,19 +107,18 @@ export const moduleConfigs = {
     slug: 'hotels',
     title: 'Hotels',
     eyebrow: 'City stays, resorts, and budget properties',
-    accent: 'A close BLISSTRIP adaptation of the MakeMyTrip hotel booking experience.',
+    accent: 'A polished hotel booking experience with destination-led discovery.',
     icon: BedDouble,
-    heroImage:
-      'url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80")',
-    notice: 'Check-in, check-out, guests, and dynamic destination-based property search.',
+    heroImage: 'url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80")',
+    notice: 'Check-in, check-out, guests, and destination-based hotel search in a production-style layout.',
     promoTitle: 'Enjoy premium stays, city hotels, and getaway properties',
-    promoCopy: 'Hotel discovery cards and promotional offers are fetched dynamically, then displayed in a MakeMyTrip-style content stack.',
+    promoCopy: 'Hotel discovery cards and offers can refresh independently from the search experience.',
     searchFields: [
       { name: 'destination', label: 'City, Property Name Or Location', type: 'location', placeholder: 'Goa' },
       { name: 'checkIn', label: 'Check-In', type: 'date' },
       { name: 'checkOut', label: 'Check-Out', type: 'date' },
       { name: 'roomsAndGuests', label: 'Rooms & Guests', type: 'select', options: ['1 Room, 2 Adults', '1 Room, 1 Adult', '2 Rooms, 4 Adults'] },
-      { name: 'priceBand', label: 'Price Per Night', type: 'select', options: ['₹0-₹1500, ₹1500-₹2500...', 'budget', 'value', 'premium'] },
+      { name: 'priceBand', label: 'Price Per Night', type: 'select', options: ['budget', 'value', 'premium', 'luxury'] },
     ],
     defaultValues: {
       destination: 'Goa',
@@ -119,17 +128,34 @@ export const moduleConfigs = {
       guests: 2,
       priceBand: 'value',
     },
-    discoverTitle: 'Trending hotel destinations',
+    discoverTitle: 'Trending Hotel Destinations',
     discoverType: 'hotel',
-    faqItems: baseFaqs,
+    faqItems: [
+      {
+        q: 'How do I choose the right hotel for my trip?',
+        a: 'Compare locality, rating, amenities, and room options on the cards, then add the room type that best matches your stay preferences.',
+      },
+      {
+        q: 'Can I compare different room types before checkout?',
+        a: 'Yes. Each hotel card lets you toggle between room options with different pricing before you add a stay to the cart.',
+      },
+      {
+        q: 'What filters are most useful when searching hotels?',
+        a: 'Location, price band, star rating, and cancellation flexibility are the most helpful filters for narrowing down the right stay quickly.',
+      },
+      {
+        q: 'Will the hotel page still work without live hotel APIs?',
+        a: 'Yes. The stay adapter falls back to curated mock properties so the search and booking UX stays fully usable.',
+      },
+    ],
     seoSections: [
       {
         title: 'How hotel discovery works here',
-        body: 'When a Geoapify key is provided, BLISSTRIP fetches place data for hotels and accommodations around the searched destination and maps those results into branded property cards.',
+        body: 'The hotel experience balances exploration and decision-making with destination discovery, high-clarity cards, room choices, and a direct path into the cart and checkout.',
       },
       {
-        title: 'Why this is useful for frontend portfolios',
-        body: 'The page shows deep layout nesting, realistic form UX, responsive grids, and an API abstraction layer that is ready for a backend handoff later.',
+        title: 'Why this layout feels production-ready',
+        body: 'The page combines branded promotional blocks, destination lists, responsive search UX, and detailed result cards to create a realistic booking flow.',
       },
     ],
   },
@@ -137,19 +163,18 @@ export const moduleConfigs = {
     slug: 'homestays',
     title: 'Villas & Homestays',
     eyebrow: 'Private stays, scenic cottages, and villas',
-    accent: 'Curated discovery for trip planners who prefer homes over hotels.',
+    accent: 'Curated private stays for travelers who want more space and character.',
     icon: Briefcase,
-    heroImage:
-      'url("https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1600&q=80")',
-    notice: 'This module uses the stays adapter with a homestay-first presentation and villa-friendly copy.',
+    heroImage: 'url("https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1600&q=80")',
+    notice: 'Browse villas, cottages, and premium homes with destination-led discovery.',
     promoTitle: 'Private pool villas, mountain cabins, and weekend homes',
-    promoCopy: 'If a dedicated villa API is unavailable, the UI still stays fully functional through the same mock-ready search contract.',
+    promoCopy: 'Homestay discovery is built around strong imagery, quick comparison, and room-style selection.',
     searchFields: [
       { name: 'destination', label: 'City, Property Name Or Location', type: 'location', placeholder: 'Goa, India' },
       { name: 'checkIn', label: 'Check-In', type: 'date' },
       { name: 'checkOut', label: 'Check-Out', type: 'date' },
-      { name: 'guests', label: 'Guests', type: 'select', options: ['Add Adults & Children', '2 Adults', '4 Adults'] },
-      { name: 'priceBand', label: 'Price Per Night', type: 'select', options: ['₹0-₹1500, ₹1500-₹2500...', 'budget', 'value', 'premium'] },
+      { name: 'guests', label: 'Guests', type: 'select', options: ['2 Adults', '4 Adults', '6 Guests', '8 Guests'] },
+      { name: 'priceBand', label: 'Price Per Night', type: 'select', options: ['budget', 'value', 'premium', 'luxury'] },
     ],
     defaultValues: {
       destination: 'Goa',
@@ -159,27 +184,38 @@ export const moduleConfigs = {
       propertyType: 'villa',
       budget: 'premium',
     },
-    discoverTitle: 'Top villa destinations',
+    discoverTitle: 'Top Villa & Homestay Destinations',
     discoverType: 'villa',
-    faqItems: baseFaqs,
-    seoSections: [
+    faqItems: [
       {
-        title: 'Homestay API strategy',
-        body: 'Homestays and villas typically require marketplace-specific APIs. This project documents where to plug one in, while still shipping a strong frontend through shared stay cards and mocked responses.',
+        q: 'Are the villas and homestays pet-friendly?',
+        a: 'Many of our listed properties are pet-friendly. You can check the specific property details before booking to confirm their pet policy.',
+      },
+      {
+        q: 'Is food included in the homestay booking?',
+        a: 'Some homestays include complimentary breakfast or offer meal packages, while others provide fully equipped kitchens for self-catering.',
+      },
+      {
+        q: 'What are the standard check-in and check-out times?',
+        a: 'Standard check-in is usually at 2:00 PM and check-out at 11:00 AM, but this can vary by property. Early check-in may be available upon request.',
+      },
+      {
+        q: 'Who will assist us during our stay at the villa?',
+        a: 'Most premium villas have an on-site caretaker or a property manager to assist you with housekeeping, local recommendations, and resolving any issues.',
       },
     ],
+    seoSections: [],
   },
   packages: {
     slug: 'packages',
     title: 'Holiday Packages',
     eyebrow: 'Curated holiday packages and tours',
-    accent: 'Holiday packages with flights, hotels and activities.',
+    accent: 'Trip bundles with handpicked destinations, stays, and experiences.',
     icon: Umbrella,
-    heroImage:
-      'url("https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1600&q=80")',
-    notice: 'Discover amazing holiday deals.',
+    heroImage: 'url("https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1600&q=80")',
+    notice: 'Explore ready-made vacations for short getaways, family trips, and international breaks.',
     promoTitle: 'Exclusive Holiday Packages',
-    promoCopy: 'Find the best deals for your next vacation.',
+    promoCopy: 'Discover curated packages with destination highlights and strong visual storytelling.',
     searchFields: [
       { name: 'fromCity', label: 'From City', type: 'location', placeholder: 'New Delhi' },
       { name: 'toCity', label: 'To City/Country', type: 'location', placeholder: 'Goa' },
@@ -192,22 +228,43 @@ export const moduleConfigs = {
       travelDate: '',
       roomsAndGuests: '1 Room, 2 Adults',
     },
-    discoverTitle: 'Popular Destinations',
+    discoverTitle: 'Popular Holiday Packages',
     discoverType: 'packages',
-    faqItems: baseFaqs,
-    seoSections: [],
+    faqItems: [
+      {
+        q: 'What is usually included in a holiday package?',
+        a: 'Holiday packages usually bundle flights, stays, transfers, sightseeing, or a curated itinerary depending on the destination and trip style.',
+      },
+      {
+        q: 'Are packages good for first-time travelers?',
+        a: 'Yes. Packages simplify planning by combining key trip elements, which makes them especially helpful for first-time or family travelers.',
+      },
+      {
+        q: 'Can I browse destinations even before locking my travel dates?',
+        a: 'Yes. The destination cards are designed to help you compare trip styles, duration ideas, and highlight experiences before you search.',
+      },
+      {
+        q: 'How do I choose between domestic and international packages?',
+        a: 'Compare duration, budget, included experiences, and travel convenience to decide which package best matches your trip goals.',
+      },
+    ],
+    seoSections: [
+      {
+        title: 'Why holiday packages are useful',
+        body: 'Packages reduce planning effort by combining destinations, accommodation, and sightseeing into a single discovery and booking journey.',
+      },
+    ],
   },
   trains: {
     slug: 'trains',
     title: 'Trains',
     eyebrow: 'Intercity rail booking experience',
-    accent: 'Styled after the MakeMyTrip rail flow with a frontend-only integration pattern.',
+    accent: 'A rail search flow with realistic results and sorting.',
     icon: TrainFront,
-    heroImage:
-      'url("https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1600&q=80")',
-    notice: 'Indian rail APIs are rarely open and stable, so the UI supports real integration points with mock-first reliability.',
+    heroImage: 'url("https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1600&q=80")',
+    notice: 'Search routes, compare train classes, and explore rail travel options with mock-ready reliability.',
     promoTitle: 'Seat availability, class filters, and route discovery',
-    promoCopy: 'When RapidAPI train access is available, this adapter can be replaced without touching the page layout.',
+    promoCopy: 'The train module is designed so live integrations can be swapped in without changing the front-end flow.',
     searchFields: [
       { name: 'from', label: 'From', type: 'location', placeholder: 'New Delhi' },
       { name: 'to', label: 'To', type: 'location', placeholder: 'Kanpur' },
@@ -221,13 +278,13 @@ export const moduleConfigs = {
       classType: '3A',
       quota: 'general',
     },
-    discoverTitle: 'Popular rail routes',
+    discoverTitle: 'Popular Rail Routes',
     discoverType: 'train',
     faqItems: baseFaqs,
     seoSections: [
       {
         title: 'Rail integration approach',
-        body: 'The service layer exposes a train-search function that can hit a RapidAPI or IRCTC-compatible provider. The default mock keeps results realistic during development.',
+        body: 'The rail search layer can connect to a live provider while preserving the same result structure and user experience when mock data is used.',
       },
     ],
   },
@@ -235,13 +292,12 @@ export const moduleConfigs = {
     slug: 'buses',
     title: 'Buses',
     eyebrow: 'Sleeper, AC, and rapid intercity buses',
-    accent: 'A BLISSTRIP recreation of a dense OTA bus search UI.',
+    accent: 'A dense OTA-style bus search with result-ready comparison.',
     icon: Bus,
-    heroImage:
-      'url("https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1600&q=80")',
+    heroImage: 'url("https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1600&q=80")',
     notice: 'Search journeys, compare operators, and drive the results page through API or fallback data.',
     promoTitle: 'Comfortable road trips with filters that feel native',
-    promoCopy: 'Operator chips, departure windows, and boarding-style cards map cleanly to a bus travel product.',
+    promoCopy: 'Operator chips, departure windows, and result cards map cleanly to a bus travel product.',
     searchFields: [
       { name: 'from', label: 'From', type: 'location', placeholder: 'Jalandhar' },
       { name: 'to', label: 'To', type: 'location', placeholder: 'Delhi' },
@@ -254,27 +310,26 @@ export const moduleConfigs = {
       seats: 1,
       serviceType: 'AC',
     },
-    discoverTitle: 'Popular bus corridors',
+    discoverTitle: 'Popular Bus Corridors',
     discoverType: 'bus',
     faqItems: baseFaqs,
     seoSections: [
       {
-        title: 'Bus APIs in frontend-only products',
-        body: 'Open bus booking APIs are scarce, so this module ships with a structured mock contract and a clear replacement point for any operator or aggregator you onboard later.',
+        title: 'Bus booking experience',
+        body: 'This module focuses on quick route discovery, operator comparison, and a result layout that can support live aggregator integrations later.',
       },
     ],
   },
   cabs: {
     slug: 'cabs',
     title: 'Cabs',
-    eyebrow: 'Airport drops and outstation rides',
-    accent: 'A static but fully navigable transport page with production-style UI blocks.',
+    eyebrow: 'Airport drops, hourly rentals, and outstation rides',
+    accent: 'Four toggles, mode-specific inputs, and mock-powered cab results.',
     icon: CarFront,
-    heroImage:
-      'url("https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1600&q=80")',
-    notice: 'This page is intentionally static-functional per your requirement and does not depend on external APIs.',
+    heroImage: 'url("https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1600&q=80")',
+    notice: 'Search outstation, airport, and hourly cabs with mode-specific forms and mock result sets.',
     promoTitle: 'Airport pickups, hourly rentals, and outstation rides',
-    promoCopy: 'The cards, CTA states, and navigation are all live even though the page does not require search APIs.',
+    promoCopy: 'Cab modes are fully toggleable and backed by curated mock result data.',
     searchFields: [
       { name: 'pickup', label: 'Pickup City', type: 'location', placeholder: 'Delhi' },
       { name: 'drop', label: 'Drop City', type: 'location', placeholder: 'Agra' },
@@ -282,32 +337,43 @@ export const moduleConfigs = {
       { name: 'cabType', label: 'Cab Type', type: 'select', options: ['economy', 'sedan', 'SUV', 'premium'] },
     ],
     defaultValues: {
-      pickup: 'Delhi',
-      drop: 'Agra',
+      pickup: 'Mumbai',
+      drop: 'Pune',
       pickupDate: '',
       cabType: 'sedan',
     },
-    discoverTitle: 'Cab services spotlight',
+    discoverTitle: 'Popular Cab Destinations',
     discoverType: 'cab',
-    faqItems: baseFaqs,
-    seoSections: [
+    faqItems: [
       {
-        title: 'Why this page is static-functional',
-        body: 'You requested cabs to be navigation-ready without API dependence, so the page focuses on excellent UX, strong visuals, and reusable card sections.',
+        q: 'How do I book an outstation cab?',
+        a: 'Select the outstation option, enter your pickup and drop locations, choose your preferred vehicle type, and confirm your booking instantly.',
+      },
+      {
+        q: 'What are the cancellation charges for cabs?',
+        a: 'Cancellations made 24 hours prior to the journey are generally free. Later cancellations may incur a nominal fee depending on the service provider.',
+      },
+      {
+        q: 'Are toll taxes and parking charges included?',
+        a: 'Tolls and state taxes are usually included in outstation round trips, but airport parking or extra wait times may be charged separately.',
+      },
+      {
+        q: 'Can I change my drop location during the ride?',
+        a: 'Yes, you can modify the drop location, but the final fare will be recalculated based on the actual distance traveled.',
       },
     ],
+    seoSections: [],
   },
   attractions: {
     slug: 'attractions',
     title: 'Tours & Attractions',
     eyebrow: 'City experiences and sightseeing',
-    accent: 'A visual landing page for activities, passes, and destination experiences.',
+    accent: 'Discover landmark tickets, day tours, and destination activities.',
     icon: Compass,
-    heroImage:
-      'url("https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=1600&q=80")',
-    notice: 'This module is static-functional by requirement but still uses dynamic promotional content in shared sections.',
+    heroImage: 'url("https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=1600&q=80")',
+    notice: 'Browse city experiences, passes, and day activity ideas in a destination-first layout.',
     promoTitle: 'Landmarks, local guides, and curated experience passes',
-    promoCopy: 'The route is fully live and can be upgraded later with OpenTripMap or a marketplace API with minimal refactoring.',
+    promoCopy: 'Use destination cards to browse activities before narrowing down your travel date.',
     searchFields: [
       { name: 'destination', label: 'Destination', type: 'location', placeholder: 'Jaipur' },
       { name: 'travelDate', label: 'Travel Date', type: 'date' },
@@ -318,27 +384,38 @@ export const moduleConfigs = {
       travelDate: '',
       travelers: 2,
     },
-    discoverTitle: 'Top attraction clusters',
+    discoverTitle: 'Popular Tours & Attraction Destinations',
     discoverType: 'attraction',
-    faqItems: baseFaqs,
-    seoSections: [
+    faqItems: [
       {
-        title: 'Prepared for future expansion',
-        body: 'The module already includes destination cards, hero search controls, and long-form informational blocks so adding a real attractions API later is straightforward.',
+        q: 'How do I get tickets for local attractions?',
+        a: 'You can browse popular city passes and individual landmark tickets directly on our platform and receive instant digital confirmation.',
+      },
+      {
+        q: 'Are guided tours available?',
+        a: 'Yes, many of our attraction packages include options for local guides, audio guides, or self-paced exploration.',
+      },
+      {
+        q: 'Are the prices inclusive of entry fees?',
+        a: 'Yes, the prices shown generally cover all essential entry fees, unless otherwise specified in the package details.',
+      },
+      {
+        q: 'Can I skip the line with these tickets?',
+        a: 'Many premium attraction tickets offer skip-the-line access to help you save time during peak tourist seasons.',
       },
     ],
+    seoSections: [],
   },
   visa: {
     slug: 'visa',
     title: 'Visa',
     eyebrow: 'Visa assistance and processing',
-    accent: 'A static-functional page inspired by the reference visa layout.',
+    accent: 'Visa-friendly destinations, document prompts, and clear planning cues.',
     icon: WalletCards,
-    heroImage:
-      'url("https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1600&q=80")',
-    notice: 'The route behaves like a real landing page without requiring a third-party visa API.',
+    heroImage: 'url("https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1600&q=80")',
+    notice: 'Search destinations and review common visa-oriented travel guidance before planning your trip.',
     promoTitle: 'Most-visited countries, document guidance, and review cards',
-    promoCopy: 'The page uses dynamic content cards with a static-functional search shell and FAQ accordion.',
+    promoCopy: 'The visa module is designed around destination readiness and pre-trip clarity.',
     searchFields: [
       { name: 'destination', label: 'Destination', type: 'location', placeholder: 'Thailand' },
       { name: 'departureDate', label: 'Departure', type: 'date' },
@@ -351,27 +428,38 @@ export const moduleConfigs = {
       returnDate: '',
       travellers: 1,
     },
-    discoverTitle: 'Visa-ready destinations',
+    discoverTitle: 'Visa-Ready Destinations',
     discoverType: 'visa',
-    faqItems: baseFaqs,
-    seoSections: [
+    faqItems: [
       {
-        title: 'Static page with real product feel',
-        body: 'Country tiles, document prompts, and FAQ disclosures create a genuine conversion page while keeping implementation frontend-only as requested.',
+        q: 'What is the processing time for a tourist visa?',
+        a: 'Processing times vary by country. Some offer e-visas within 24-48 hours, while traditional visas may take 10-15 working days.',
+      },
+      {
+        q: 'Is a personal interview required?',
+        a: 'Certain countries like the US and UK require a personal interview or biometrics appointment, while others process visas online.',
+      },
+      {
+        q: 'What are the mandatory documents needed?',
+        a: 'Common requirements include a valid passport (at least 6 months validity), passport-sized photos, bank statements, and confirmed flight tickets.',
+      },
+      {
+        q: 'Can you assist with visa documentation?',
+        a: 'Yes, our visa experts will guide you through the entire document collection and application process to ensure high approval rates.',
       },
     ],
+    seoSections: [],
   },
   cruise: {
     slug: 'cruise',
     title: 'Cruise',
     eyebrow: 'Sail away with curated cruise itineraries',
-    accent: 'A visually rich, static-functional page with BLISSTRIP branding.',
+    accent: 'A visually rich cruise page with routes, cards, and booking actions.',
     icon: ShipWheel,
-    heroImage:
-      'url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1600&q=80")',
-    notice: 'Inspired by the reference cruise landing page, minus any assistant widget.',
+    heroImage: 'url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1600&q=80")',
+    notice: 'Cruise discovery built around route inspiration, package cards, and FAQ reassurance.',
     promoTitle: 'Cruise destinations, featured lines, and FAQs',
-    promoCopy: 'This route prioritizes premium imagery, destination cards, and a conversion-ready search shell.',
+    promoCopy: 'Explore route cards, package ideas, and frequently asked questions before checkout.',
     searchFields: [
       { name: 'destination', label: 'CRUISE DESTINATION', type: 'location', placeholder: 'Select Destination' },
       { name: 'month', label: 'CRUISE MONTH (Optional)', type: 'select', options: ['Select Month', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] },
@@ -380,13 +468,13 @@ export const moduleConfigs = {
       destination: '',
       month: 'Select Month',
     },
-    discoverTitle: 'Most-booked cruise destinations',
+    discoverTitle: 'Most-Booked Cruise Destinations',
     discoverType: 'cruise',
     faqItems: baseFaqs,
     seoSections: [
       {
-        title: 'Cruise page behavior',
-        body: 'This page keeps navigation, accordions, destination cards, and CTA interactions functional even without a dedicated cruise search API.',
+        title: 'Cruise planning on BLISSTRIP',
+        body: 'The cruise route pairs immersive imagery with route cards and package actions so travelers can explore cruise vacations in a much more visual way.',
       },
     ],
   },
@@ -394,13 +482,12 @@ export const moduleConfigs = {
     slug: 'forex',
     title: 'Forex Card & Currency',
     eyebrow: 'Multi-currency card and rate conversion',
-    accent: 'This module uses a real exchange-rate API and retains the floating booking shell visual language.',
+    accent: 'Doorstep delivery, forex cards, and easy travel-money planning.',
     icon: CreditCard,
-    heroImage:
-      'url("https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1600&q=80")',
-    notice: 'Search triggers a real conversion quote through the Frankfurter exchange-rate service.',
+    heroImage: 'url("https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1600&q=80")',
+    notice: 'Search triggers a quote-ready forex experience with helpful product guidance.',
     promoTitle: 'Rate cards, benefits, and exchange conversion flows',
-    promoCopy: 'The forex module is fully functional without a backend and includes real currency conversion support.',
+    promoCopy: 'The forex module combines planning content with direct cart and checkout actions.',
     searchFields: [
       { name: 'deliverAt', label: 'Deliver At', type: 'location', placeholder: 'Delhi' },
       { name: 'baseCurrency', label: 'Currency', type: 'select', options: ['USD', 'EUR', 'GBP', 'AED', 'SGD', 'AUD'] },
@@ -413,19 +500,30 @@ export const moduleConfigs = {
       buyType: 'card',
       forexAmount: 1000,
     },
-    discoverTitle: 'Top currency corridors',
+    discoverTitle: 'Top Currency Corridors',
     discoverType: 'forex',
     faqItems: [
-      ...baseFaqs,
       {
-        q: 'Does the forex quote use a live API?',
-        a: 'Yes. The default implementation uses the Frankfurter exchange-rate API to convert from the selected base currency into INR in real time.',
+        q: 'Which is better for travel: forex card or cash?',
+        a: 'A forex card is usually more secure and easier to manage for large spends, while cash is useful for small local purchases and arrival convenience.',
+      },
+      {
+        q: 'Can I reload a forex card while traveling?',
+        a: 'Yes. Reload support is one of the biggest benefits of prepaid forex cards, especially for longer international trips.',
+      },
+      {
+        q: 'What documents are commonly needed for forex services?',
+        a: 'Passport, PAN, valid visa when applicable, and near-term travel proof are commonly required depending on the product and provider.',
+      },
+      {
+        q: 'Is the forex journey connected to checkout?',
+        a: 'Yes. Users can add forex products to the cart and continue through the same unified checkout experience used across the app.',
       },
     ],
     seoSections: [
       {
-        title: 'Forex card experience',
-        body: 'The UI reproduces a travel-finance landing page with rate highlights, offering cards, a converter shell, and expandable FAQ blocks.',
+        title: 'Forex planning made clearer',
+        body: 'This module brings together product comparison, travel-money education, and direct purchase actions so travelers can choose between cards and currency with more confidence.',
       },
     ],
   },
@@ -433,13 +531,12 @@ export const moduleConfigs = {
     slug: 'insurance',
     title: 'Travel Insurance',
     eyebrow: 'Trip protection and policy highlights',
-    accent: 'A static-functional insurance page with a polished conversion flow.',
+    accent: 'Trip cover, medical support, and practical travel protection.',
     icon: Shield,
-    heroImage:
-      'url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80")',
-    notice: 'The page is functional, navigable, and API-free as requested.',
+    heroImage: 'url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80")',
+    notice: 'Browse travel protection, compare plans, and move directly into checkout.',
     promoTitle: 'Medical cover, baggage support, and protection plans',
-    promoCopy: 'The layout mirrors an enterprise travel insurance landing flow without relying on a backend.',
+    promoCopy: 'The insurance route is built to reassure travelers and speed up decision-making.',
     searchFields: [
       { name: 'origin', label: 'Origin', type: 'location', placeholder: 'New Delhi' },
       { name: 'destination', label: 'Destination', type: 'location', placeholder: 'Goa' },
@@ -454,13 +551,13 @@ export const moduleConfigs = {
       returnDate: '',
       travellers: 1,
     },
-    discoverTitle: 'Insurance benefit highlights',
+    discoverTitle: 'Insurance Benefit Highlights',
     discoverType: 'insurance',
     faqItems: baseFaqs,
     seoSections: [
       {
         title: 'Insurance UX structure',
-        body: 'The flow emphasizes reassurance: stat strips, plan cards, informational content, and FAQs, all in a familiar OTA-style visual hierarchy.',
+        body: 'The page emphasizes reassurance through benefit cards, pricing clarity, plan selection, and a direct path into checkout.',
       },
     ],
   },

@@ -1,4 +1,6 @@
 export default function SEOSection({ items }) {
+  if (!items?.length) return null;
+
   return (
     <section className="grid gap-6 md:grid-cols-2">
       {items.map((item) => (

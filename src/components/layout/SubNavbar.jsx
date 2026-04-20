@@ -8,32 +8,40 @@ import SearchCard from '../search/SearchCard';
 import { getModuleConfig } from '../../utils/moduleConfigs';
 import CategoryTabs from './CategoryTabs';
 
+function SearchShell({ moduleSlug, config }) {
+  if (moduleSlug === 'flights') return <FlightSearchCard config={config} />;
+  if (moduleSlug === 'cabs') return <CabSearchCard config={config} />;
+  if (moduleSlug === 'hotels') return <HotelSearchCard config={config} />;
+  if (moduleSlug === 'homestays') return <VillasSearchCard config={config} />;
+  if (moduleSlug === 'trains') return <TrainSearchCard config={config} />;
+  if (moduleSlug === 'buses') return <BusSearchCard config={config} />;
+  return <SearchCard config={config} />;
+}
+
 export default function SubNavbar({ moduleSlug }) {
   const config = getModuleConfig(moduleSlug);
-  
-  return (
-    <div className="shadow-sm relative z-20">
-      {/* Category Tabs (Full width white bar on results page) */}
-      <div className="bg-white border-b border-slate-200">
-        <div className="page-shell">
-          <CategoryTabs className="!shadow-none !rounded-none !pt-2 !pb-0" />
-        </div>
-      </div>
 
-      {/* Search Bar Container (Dark blue gradient) */}
-      <div className="bg-[#000000] pb-8 pt-4">
-        <div className="page-shell">
-          <div className="bg-white rounded-[20px] shadow-lg p-2 md:p-4">
-            {moduleSlug === 'flights' ? <FlightSearchCard config={config} /> : 
-             moduleSlug === 'cabs' ? <CabSearchCard config={config} /> : 
-             moduleSlug === 'hotels' ? <HotelSearchCard config={config} /> : 
-             moduleSlug === 'homestays' ? <VillasSearchCard config={config} /> : 
-             moduleSlug === 'trains' ? <TrainSearchCard config={config} /> : 
-             moduleSlug === 'buses' ? <BusSearchCard config={config} /> : 
-             <SearchCard config={config} />}
+  return (
+    <section
+      className="hero-overlay pb-10 pt-8 md:pb-16"
+      style={{
+        '--hero-image': config.heroImage,
+        minHeight: '320px',
+      }}
+    >
+      <div className="page-shell flex flex-col items-center">
+        <div className="relative mt-12 flex w-full max-w-6xl flex-col items-center">
+          <div className="absolute -top-[34px] z-20 w-full max-w-5xl">
+            <CategoryTabs />
+          </div>
+
+          <div className="z-10 flex w-full flex-col rounded-[20px] bg-white pt-10 shadow-lg">
+            <div className="relative p-4 md:p-8">
+              <SearchShell moduleSlug={moduleSlug} config={config} />
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

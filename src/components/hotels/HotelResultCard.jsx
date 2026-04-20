@@ -1,4 +1,6 @@
-import { MapPin, Star, Wifi, UtensilsCrossed, Car, WavesLadder } from 'lucide-react';
+import { Car, MapPin, Star, UtensilsCrossed, WavesLadder, Wifi } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { useGlobal } from '../../context/GlobalContext';
 import { formatCurrency } from '../../utils/formatters';
 
 const amenityIconMap = {
@@ -12,7 +14,33 @@ const amenityIconMap = {
 };
 
 export default function HotelResultCard({ hotel }) {
-  const ctaLabel = hotel.type === 'Villa' ? 'View Stay' : 'View Room';
+  const { addToCart } = useGlobal();
+  const [selectedRoom, setSelectedRoom] = useState('classic');
+
+  const ctaLabel = hotel.type === 'Villa' ? 'Add Stay' : 'Add Room';
+  const roomOptions = useMemo(
+    () => [
+      { id: 'classic', label: 'Classic Room', price: Number(hotel.price || 0) },
+      { id: 'deluxe', label: 'Deluxe Room', price: Number(hotel.price || 0) + 1400 },
+      { id: 'breakfast', label: 'Breakfast Included', price: Number(hotel.price || 0) + 2200 },
+    ],
+    [hotel.price],
+  );
+
+  const activeRoom = roomOptions.find((room) => room.id === selectedRoom) || roomOptions[0];
+
+  function handleAddToCart() {
+    addToCart({
+      cartKey: `hotels-${hotel.id}-${activeRoom.id}`,
+      moduleSlug: hotel.type === 'Villa' ? 'homestays' : 'hotels',
+      moduleLabel: hotel.type === 'Villa' ? 'Homestays' : 'Hotels',
+      title: hotel.title,
+      subtitle: `${hotel.locality}, ${hotel.address}`,
+      optionLabel: activeRoom.label,
+      price: activeRoom.price,
+      meta: hotel.meta,
+    });
+  }
 
   return (
     <article className="overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-card">
@@ -65,19 +93,42 @@ export default function HotelResultCard({ hotel }) {
               </span>
             ))}
           </div>
+
+          <div className="mt-5 flex flex-wrap gap-2">
+            {roomOptions.map((room) => (
+              <button
+                key={room.id}
+                type="button"
+                onClick={() => setSelectedRoom(room.id)}
+                className={`rounded-pill border px-4 py-2 text-sm font-bold transition ${
+                  room.id === activeRoom.id
+                    ? 'border-brand-500 bg-blue-50 text-brand-600'
+                    : 'border-slate-200 text-slate-500 hover:bg-slate-50'
+                }`}
+              >
+                {room.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="border-t border-slate-100 bg-slate-50 p-5 lg:border-l lg:border-t-0">
           <p className="text-right text-sm font-semibold text-slate-400 line-through">
             {hotel.strikePrice ? formatCurrency(hotel.strikePrice) : ''}
           </p>
-          <p className="text-right text-3xl font-extrabold text-ink">{formatCurrency(hotel.price)}</p>
-          <p className="mt-1 text-right text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">+ {formatCurrency(hotel.taxes || 0)} taxes & fees</p>
+          <p className="text-right text-3xl font-extrabold text-ink">{formatCurrency(activeRoom.price)}</p>
+          <p className="mt-1 text-right text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
+            + {formatCurrency(hotel.taxes || 0)} taxes & fees
+          </p>
           <p className="mt-4 text-right text-sm font-semibold text-emerald-700">Free cancellation available</p>
-          <button className="mt-6 w-full rounded-pill bg-brand-pill px-5 py-3 text-sm font-extrabold uppercase tracking-[0.16em] text-white shadow-lg">
+          <button
+            type="button"
+            onClick={handleAddToCart}
+            className="mt-6 w-full rounded-pill bg-brand-pill px-5 py-3 text-sm font-extrabold uppercase tracking-[0.16em] text-white shadow-lg"
+          >
             {ctaLabel}
           </button>
-          <button className="mt-3 w-full rounded-pill border border-brand-500 px-5 py-3 text-sm font-bold uppercase tracking-[0.16em] text-brand-500">
+          <button type="button" className="mt-3 w-full rounded-pill border border-brand-500 px-5 py-3 text-sm font-bold uppercase tracking-[0.16em] text-brand-500">
             View Details
           </button>
         </div>

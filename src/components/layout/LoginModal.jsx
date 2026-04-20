@@ -114,7 +114,7 @@ export default function LoginModal({ isOpen, onClose }) {
           </div>
 
           <div className="mt-auto pt-8 text-center text-xs text-slate-500">
-            By proceeding, you agree to MakeMyTrip's <span className="text-blue-500 cursor-pointer">Privacy Policy</span>, <span className="text-blue-500 cursor-pointer">User Agreement</span> and <span className="text-blue-500 cursor-pointer">T&Cs</span>
+            By proceeding, you agree to BlissTrip's <span className="text-blue-500 cursor-pointer">Privacy Policy</span>, <span className="text-blue-500 cursor-pointer">User Agreement</span> and <span className="text-blue-500 cursor-pointer">T&Cs</span>
           </div>
         </div>
       </div>

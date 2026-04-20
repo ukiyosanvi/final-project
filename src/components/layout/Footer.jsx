@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 const seoLinks = [
   {
-    title: 'MAKEMYTRIP',
+    title: 'BLISSTRIP',
     links: 'About Us, Investor Relations, Careers, MMT Foundation, CSR Policy, myPartner - Travel Agent Portal, Foreign Exchange, List your hotel, Partners- Redbus, Partners- Goibibo, Advertise with Us'
   },
   {
@@ -20,7 +20,7 @@ const seoLinks = [
   },
   {
     title: 'PRODUCT OFFERING',
-    links: 'Flights, International Flights, Charter Flights, Hotels, International Hotels, Homestays and Villas, Activities, Holidays In India, International Holidays, Book Hotels From UAE, myBiz for Corporate Travel, Book Online Cabs, Book Bus Tickets, Book Train Tickets, Cheap Tickets to India, Book Flights From US, Book Flights From UAE, Trip Planner, Gift Cards, Trip Money, Trip Ideas, Travel Blog, PNR Status, MakeMyTrip Advertising Solutions, One Way Cab'
+    links: 'Flights, International Flights, Charter Flights, Hotels, International Hotels, Homestays and Villas, Activities, Holidays In India, International Holidays, Book Hotels From UAE, myBiz for Corporate Travel, Book Online Cabs, Book Bus Tickets, Book Train Tickets, Cheap Tickets to India, Book Flights From US, Book Flights From UAE, Trip Planner, Gift Cards, Trip Money, Trip Ideas, Travel Blog, PNR Status, BlissTrip Advertising Solutions, One Way Cab'
   }
 ];
 
@@ -57,7 +57,7 @@ export default function Footer() {
             <a href="#" className="hover:opacity-80 transition"><Facebook size={24} /></a>
           </div>
           <div className="text-sm font-semibold text-white/90">
-            © 2026 MAKEMYTRIP PVT. LTD.
+            © 2026 BLISSTRIP PVT. LTD.
           </div>
         </div>
       </div>

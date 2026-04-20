@@ -76,6 +76,45 @@ export function getMockBuses(query) {
   }));
 }
 
+export function getMockCabs(query) {
+  const mode = query.cabMode || query.tripType || 'oneway';
+  const pickup = query.pickup || query.from || query.pickupLocation || 'Mumbai';
+  const drop =
+    query.drop ||
+    query.to ||
+    query.dropLocation ||
+    (mode === 'hourly' ? query.rentalPackage || '4 hrs 40 kms' : 'Pune');
+
+  const modeLabels = {
+    oneway: 'Outstation One-Way',
+    roundtrip: 'Outstation Round-Trip',
+    airport: 'Airport Transfer',
+    hourly: 'Hourly Rental',
+  };
+
+  const vehicleOptions =
+    mode === 'hourly'
+      ? ['Hatchback', 'Sedan', 'SUV', 'Premium Van']
+      : ['Sedan', 'SUV', 'Prime Sedan', 'Innova'];
+
+  return Array.from({ length: 6 }, (_, index) => ({
+    id: `cab-${mode}-${index + 1}`,
+    title: `${vehicleOptions[index % vehicleOptions.length]} Cab`,
+    subtitle:
+      mode === 'hourly'
+        ? `${pickup} local package · ${drop}`
+        : `${pickup} to ${drop}`,
+    price: 1499 + index * 350 + (mode === 'roundtrip' ? 1200 : mode === 'airport' ? 400 : mode === 'hourly' ? 600 : 0),
+    meta: [
+      modeLabels[mode],
+      `${15 + index * 5} min pickup`,
+      mode === 'hourly' ? drop : `${120 + index * 18} km included`,
+      ['4.5', '4.6', '4.7', '4.8'][index % 4] + ' rated driver',
+    ],
+    tag: index % 2 === 0 ? 'Top rated' : 'Best price',
+  }));
+}
+
 export function getMockForex(query) {
   const amount = Number(query.forexAmount || 1000);
   const base = query.baseCurrency || 'USD';

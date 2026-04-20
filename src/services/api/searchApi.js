@@ -1,4 +1,4 @@
-import { getMockBuses, getMockFlights, getMockForex, getMockStays } from '../mock-data/results';
+import { getMockBuses, getMockCabs, getMockFlights, getMockForex, getMockStays } from '../mock-data/results';
 import { searchFlights } from './flightsApi';
 import { searchForexQuote } from './forexApi';
 import { searchHotels, searchHomestays } from './staysApi';
@@ -19,7 +19,7 @@ export async function searchModule(moduleSlug, query) {
     case 'forex':
       return searchForexQuote(query);
     case 'cabs':
-      return getMockBuses({ ...query, from: query.pickup, to: query.drop });
+      return getMockCabs(query);
     case 'attractions':
       return getMockStays({ destination: query.destination }, 'villa');
     case 'visa':

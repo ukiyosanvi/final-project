@@ -1,6 +1,6 @@
 # BLISSTRIP
 
-BLISSTRIP is a React + Tailwind frontend travel clone inspired by the MakeMyTrip references you shared. The brand has been changed to `BLISSTRIP`, the navbar includes an empty logo placeholder box, and no AI assistant/chat widget is present.
+BLISSTRIP is a React + Tailwind frontend travel clone inspired by the BlissTrip references you shared. The brand has been changed to `BLISSTRIP`, the navbar includes an empty logo placeholder box, and no AI assistant/chat widget is present.
 
 ## Folder Structure
 

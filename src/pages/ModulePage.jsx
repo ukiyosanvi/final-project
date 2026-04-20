@@ -81,11 +81,8 @@ export default function ModulePage({ moduleSlug: propSlug }) {
           </div>
         )}
         
-        {moduleSlug !== 'cruise' && (
-          <OffersSection
-            items={offersState.data}
-            loading={offersState.loading}
-          />
+        {['flights', 'hotels', 'homestays', 'trains', 'buses'].includes(moduleSlug) && (
+          <OffersSection />
         )}
         <DiscoverGrid title={config.discoverTitle} items={destinationsState.data} loading={destinationsState.loading} />
       </div>

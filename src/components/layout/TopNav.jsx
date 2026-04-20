@@ -5,7 +5,11 @@ export default function TopNav() {
     <div className="bg-[#0c1730]/80 text-white backdrop-blur">
       <div className="page-shell flex flex-col gap-3 py-3 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-4">
-          <div className="h-11 w-14 rounded-xl border border-white/30 bg-white/10" aria-label="Logo placeholder" />
+          <img 
+  src="/logo.png" 
+  alt="BlissTrip" 
+  className="h-10 object-contain"
+/>
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-white/60">Travel platform</p>
             <h1 className="text-xl font-extrabold tracking-tight">BLISSTRIP</h1>

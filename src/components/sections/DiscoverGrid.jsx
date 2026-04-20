@@ -4,7 +4,7 @@ import SectionHeading from '../common/SectionHeading';
 export default function DiscoverGrid({ title, items, loading }) {
   return (
     <section className="card-panel p-5 md:p-7">
-      <SectionHeading title={title} caption="Dynamic destination cards fetched from shared placeholder content APIs." />
+      <SectionHeading title={title} caption="Handpicked destination cards with practical travel context and richer visuals." />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {loading
           ? Array.from({ length: 8 }).map((_, index) => <LoadingBlock key={index} lines={2} />)

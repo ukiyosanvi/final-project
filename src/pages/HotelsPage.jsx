@@ -4,6 +4,7 @@ import { getDestinationCollections, getOffers } from '../services/api/offersApi'
 import CategoryTabs from '../components/layout/CategoryTabs';
 import HotelSearchCard from '../components/search/HotelSearchCard';
 import { getModuleConfig } from '../utils/moduleConfigs';
+import OffersSection from "../components/sections/OffersSection";
 
 function OfferSkeleton() {
   return <div className="h-36 animate-pulse rounded-[20px] bg-slate-100" />;
@@ -36,37 +37,12 @@ export default function HotelsPage() {
 
       <div className="page-shell -mt-6 space-y-6 md:space-y-8">
         <section className="rounded-[24px] border border-slate-200 bg-white p-5 shadow-card md:p-6">
-          <div className="mb-5 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <h2 className="text-2xl font-extrabold text-ink md:text-4xl">Offers</h2>
-              <div className="hidden gap-3 text-sm font-semibold text-slate-400 md:flex">
-                <span className="text-brand-500">Hotels</span>
-                <span>All Offers</span>
-                <span>Bank Offers</span>
-              </div>
-            </div>
-            <a href="#" className="text-sm font-extrabold uppercase tracking-[0.16em] text-brand-500">View all</a>
-          </div>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {offersState.loading
-              ? Array.from({ length: 6 }).map((_, index) => <OfferSkeleton key={index} />)
-              : offersState.data.slice(0, 6).map((offer) => (
-                  <article key={offer.id} className="grid grid-cols-[120px_1fr] overflow-hidden rounded-[20px] border border-slate-200">
-                    <img src={offer.image} alt={offer.title} className="h-full min-h-[140px] w-full object-cover" />
-                    <div className="p-4">
-                      <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">{offer.label}</p>
-                      <h3 className="mt-2 text-xl font-extrabold leading-tight text-ink">{offer.title}</h3>
-                      <p className="mt-3 text-sm text-slate-500">{offer.description}</p>
-                      <button className="mt-4 text-sm font-extrabold uppercase tracking-[0.14em] text-brand-500">Book now</button>
-                    </div>
-                  </article>
-                ))}
-          </div>
-        </section>
+          <OffersSection offers={offersState.data} loading={offersState.loading} />
+        </section> 
 
         <section className="overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-card">
           <div className="grid gap-0 md:grid-cols-[220px_1fr_220px]">
-            <img src="https://picsum.photos/seed/hotel-partner-left/600/260" alt="partner" className="h-full min-h-[180px] w-full object-cover" />
+            <img src="https://promos.makemytrip.com/appfest/2x//Desktop-SummerSale-Common-02Apr.jpg?im=Resize=(134,134)" alt="partner" className="h-full min-h-[180px] w-full object-cover" />
             <div className="flex flex-col justify-center px-6 py-8">
               <p className="text-xs font-bold uppercase tracking-[0.24em] text-brand-500">Partner Offer</p>
               <h3 className="mt-3 text-3xl font-extrabold text-ink">Enjoy the perfect stay at every destination</h3>
@@ -83,7 +59,7 @@ export default function HotelsPage() {
             <div className="rounded-[22px] bg-[#dfefff] p-6">
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-500">Featured Collection</p>
               <h3 className="mt-3 text-3xl font-extrabold text-ink">Flagship hotel stores on BLISSTRIP</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-600">A premium destination grid inspired by the MakeMyTrip hotel page sections.</p>
+              <p className="mt-3 text-sm leading-7 text-slate-600">A premium destination grid inspired by the BlissTrip hotel page sections.</p>
             </div>
             <div className="overflow-hidden rounded-[22px]">
               <img src="https://picsum.photos/seed/flagship-hotel-blisstrip/1200/520" alt="flagship hotel" className="h-full min-h-[220px] w-full object-cover" />
@@ -112,13 +88,17 @@ export default function HotelsPage() {
               <div className="rounded-[14px] bg-black px-5 py-3 text-sm font-bold text-white">Get it on Google Play</div>
               <div className="rounded-[14px] bg-black px-5 py-3 text-sm font-bold text-white">Download on the App Store</div>
             </div>
-            <div className="flex h-[112px] w-[112px] items-center justify-center rounded-[18px] border border-slate-200 bg-slate-50 text-xs font-bold uppercase tracking-[0.18em] text-slate-400">
-              QR Code
+            <div className="flex h-[112px] w-[112px] items-center justify-center overflow-hidden rounded-[18px] border border-slate-200 bg-slate-50">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg"
+                alt="Download app QR"
+                className="h-[90%] w-[90%] object-contain mix-blend-multiply"
+              />
             </div>
           </div>
         </section>
 
-        <section className="rounded-[24px] border border-slate-200 bg-white p-5 shadow-card md:p-6">
+        {/* <section className="rounded-[24px] border border-slate-200 bg-white p-5 shadow-card md:p-6">
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {(destinationsState.data || []).slice(0, 12).map((city, index) => (
               <article key={city.id} className="flex items-start gap-4 rounded-[18px] p-2">
@@ -130,7 +110,35 @@ export default function HotelsPage() {
               </article>
             ))}
           </div>
-        </section>
+        </section> */}
+        <section className="rounded-[24px] border border-slate-200 bg-white p-6">
+  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-y-6 gap-x-10">
+
+    {[
+      { name: "Goa", img: "https://hldak.mmtcdn.com/prod-s3-hld-hpcmsadmin/holidays/images/cities/1328/Y.jpg?crop=50:50&downsize=50:50", desc: "Hotels, Budget Hotels, Resorts, Best Hotels, North Goa, Villas" },
+      { name: "Delhi", img: "https://promos.makemytrip.com/store/DelhiDT.JPG", desc: "Hotels, Budget Hotels, Resorts, Best Hotels, Near IGI Airport" },
+      { name: "Bangalore", img: "https://promos.makemytrip.com/store/BangaloreDT.JPG", desc: "Hotels, Budget Hotels, Resorts, Near Airport" },
+      { name: "Ooty", img: "https://promos.makemytrip.com/images/50x50-Ooty-23052019.png", desc: "Hotels, Resorts, Cottages, Budget Hotels, Homestay" },
+      { name: "Mumbai", img: "https://promos.makemytrip.com/store/MumbaiDT.JPG", desc: "Hotels, Budget Hotels, Resorts, Near Airport" },
+      { name: "Shimla", img: "https://promos.makemytrip.com/images/50x50-Shimla-23052019.png", desc: "Hotels, Resorts, Near Mall Road" },
+      { name: "Jaipur", img: "https://promos.makemytrip.com/store/JaipurDT.JPG", desc: "Hotels, Resorts, Near Railway Station" },
+      { name: "Manali", img: "https://promos.makemytrip.com/images/50x50-Manali-23052019.png", desc: "Hotels, Resorts, Near Mall Road" },
+      { name: "Dubai", img: "https://promos.makemytrip.com/images/CDN_upload/shutterstock_1892460739.jpg", desc: "Hotels, 5 Star Hotels, Apartments" },
+      { name: "Singapore", img: "https://promos.makemytrip.com/images/CDN_upload/popular%20area.jpg", desc: "Hotels, Orchard Road, Sentosa" },
+      { name: "Bangkok", img: "https://promos.makemytrip.com/images/CDN_upload/shutterstock_701150233.jpg", desc: "Hotels, Hostels, Budget Hotels" },
+      { name: "Pattaya", img: "https://promos.makemytrip.com/images/CDN_upload/shutterstock_1008532504.jpg", desc: "Hotels, Resorts, Beachfront" },
+    ].map((city) => (
+      <div key={city.name} className="flex items-start gap-4 cursor-pointer hover:bg-slate-50 p-2 rounded-lg transition">
+        <img src={city.img} className="w-14 h-14 rounded-full object-cover" />
+        <div>
+          <h3 className="font-bold text-lg">{city.name}</h3>
+          <p className="text-sm text-slate-500">{city.desc}</p>
+        </div>
+      </div>
+    ))}
+
+  </div>
+</section>
 
         <section className="rounded-[24px] border border-slate-200 bg-white p-5 shadow-card md:p-6">
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
