@@ -1,6 +1,6 @@
 # BLISSTRIP
 
-BLISSTRIP is a React + Tailwind frontend travel clone inspired by the BlissTrip references you shared. The brand has been changed to `BLISSTRIP`, the navbar includes an empty logo placeholder box, and no AI assistant/chat widget is present.
+BLISSTRIP is a React + Tailwind frontend travel clone inspired by the BlissTrip references you shared.
 
 ## Folder Structure
 
@@ -31,28 +31,6 @@ Sanjeeta Codex/
 └── vite.config.js
 ```
 
-## Setup Instructions
-
-1. Open a terminal in this folder:
-
-```bash
-cd "C:\Users\Sanjeeta Das\OneDrive\Desktop\sanjeeta\semester 2\Sanjeeta Codex"
-```
-
-2. Install dependencies:
-
-```bash
-npm install
-```
-
-3. Copy `.env.example` to `.env` and add API keys where needed.
-
-4. Run the development server:
-
-```bash
-npm run dev
-```
-
 ## What Is Implemented
 
 - Responsive BLISSTRIP routes for:
@@ -73,9 +51,7 @@ npm run dev
 - Loading states and API error handling
 - Dynamic offer cards and destination cards
 - Real API support for location suggestions, hotels, and forex
-- Mock fallbacks where open/public APIs are limited
-
-## API Integration Guide
+- Mock fallbacks 
 
 ### Flights
 
@@ -183,5 +159,3 @@ npm run dev
 npm install
 npm run dev
 ```
-
-Then open the local Vite URL shown in the terminal.
